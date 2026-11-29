@@ -38,5 +38,3 @@ python3 build.py         # single encrypted page
 ## Licence
 
 MIT. See `LICENSE`.
-
-
