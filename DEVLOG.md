@@ -1,3 +1,13 @@
+## 2026-12-07 - Gate page rebuilt as a real template
+
+- The gate was the stock Staticrypt shell with a CSS patch bolted on after the build. On a phone that meant a fixed 360 px card, a Times New Roman heading, an Arial form, a white card on a navy page, a raw 33 px checkbox, and a patch rule that targeted `button[type=submit]` while the template draws `input[type=submit]`, so the button never picked up its radius.
+- `gate-template.html` replaces it and `publish.sh` passes it with `--template`. The post-build CSS injection is deleted. The shell now uses the page's own tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`), Bricolage Grotesque for the wordmark and Instrument Sans for everything else, loaded from `vendor/fonts` and confirmed with `document.fonts.check`.
+- Measured: 432 px card on desktop, full width minus 18 px gutters on a phone, 445 px tall at 390 px, no horizontal scroll at 360 px. Field 52 px, button 50 px, checkbox 19 px with a 1.5 px edge.
+- One masked field with an eye toggle and Enter to submit. The remember box reads "Remember this device" and keeps the existing no-expiry setting.
+- Wrong passphrase: the native `alert()` is gone. The error sits directly under the field, the field and the card edge go red together, the field clears and takes focus, and typing clears the state.
+- Theme follows the dashboard rule: a stored `de-theme` wins, otherwise `prefers-color-scheme`. Both themes measured.
+- Verified locally at 360, 390 and 1440 px: unlock with the passphrase reaches the dashboard (5 KPIs, 177 map paths, no page errors).
+
 ## 2026-11-28 - Phone nav pass three
 
 - The wrapped tab strip was still 129 px on an 839 px screen. Below 560 px the strip is replaced by a native view picker ("Choose a view") and the download icon, so the bar is 53 px and every view is reachable with one tap. The seven buttons stay in the DOM for desktop and for anyone on a wider phone.
